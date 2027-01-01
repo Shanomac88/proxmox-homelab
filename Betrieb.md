@@ -245,6 +245,57 @@ Ein Gast darf in diesem Beispiel den internen Testnamen auflösen. Daraus entste
 
 Prüfe mit zwei eigenen Geräten zusätzlich die Client-Isolation im Gast-WLAN. Verkehr zwischen Teilnehmern desselben WLANs erreicht die Routing-Firewall unter Umständen gar nicht.
 
+### Vom ersten DHCP-Lease bis zur passenden Firewall-Regel
+
+Nutze einen eigenen Testclient. Wechsle zuerst ins HOME-Netz und danach ins Gast-WLAN. Deaktiviere für diese Messung am Testclient andere aktive Netzwerkpfade wie ein zweites WLAN, ein Netzwerkkabel oder ein VPN. Dadurch wird klar, welche Verbindung du gerade beobachtest. Lass Wartungszugang und Konsolenverbindung zu Firewall und Proxmox verfügbar.
+
+```mermaid
+flowchart LR
+  C[Testclient] --> A[Access-Port oder Gast-SSID]
+  A --> T[Switch: VLAN 20 oder 60]
+  T --> F[OPNsense: Eingang am Quell-VLAN]
+  F -->|DNS zu Port 53| D[DNS-Gast: VLAN 30]
+  F -->|Web nach außen| W[Öffentliches Testziel]
+  F -->|Verwaltung gesperrt| X[Proxmox: VLAN 10]
+```
+
+*Die Zeichnung zeigt vier getrennte Prüfpunkte. Das Gastgerät verwendet im öffentlichen Plan VLAN 60. Die DNS-Abfrage geht zum vorgesehenen Resolver und der Webverkehr zu einem anderen Ziel.*
+
+**1. Prüfe Adresse und Gateway.** Öffne am Windows-Testclient PowerShell und lies die aktive Konfiguration aus.
+
+```powershell
+Get-NetIPConfiguration |
+    Select-Object InterfaceAlias, IPv4Address, IPv4DefaultGateway, DNSServer
+```
+
+Im öffentlichen Plan erhältst du in HOME eine Adresse aus `192.168.20.100–199` mit Gateway `192.168.20.1`. Im Gast-WLAN ist es `192.168.60.100–199` mit Gateway `192.168.60.1`. Bei einer Adresse aus einem anderen Bereich prüfe zuerst SSID-Zuordnung, PVID oder Port-Tag. Bei `169.254.x.x` kontrolliere, ob DHCP auf dem erwarteten Segment erreichbar ist. Prüfe DNS erst nach einem passenden Lease.
+
+**2. Prüfe die DNS-Abfrage auf zwei Wegen.** Führe erst die direkte Abfrage an den Resolver und danach die normale Clientabfrage aus. Verwende den Testnamen, den du beim DNS-Aufbau angelegt hast.
+
+```powershell
+Resolve-DnsName status.home.arpa -Server 192.168.30.53 -Type A -DnsOnly
+nslookup status.home.arpa
+```
+
+Für `status.home.arpa` soll die Testadresse aus der DNS-Anleitung kommen. Falls nur die direkte Abfrage klappt, prüfe DHCP-Option 6, die DNS-Server des aktiven Adapters und einen eventuell noch gültigen alten Lease. Wenn beide Abfragen scheitern, prüfe die Freigabe am **Quellinterface** und anschließend den Dienst im DNS-Gast.
+
+**3. Vergleiche erlaubt und gesperrt.** Öffne am Gastgerät eine öffentliche Website. Prüfe separat, ob dieselbe Gastquelle den Proxmox-Port erreicht. Führe die Kontrolle zum Proxmox-Port auch vom dafür vorgesehenen Adminrechner aus.
+
+```powershell
+Test-NetConnection 192.168.10.11 -Port 8006
+```
+
+Im Gastnetz ist `TcpTestSucceeded: False` vorgesehen, vom Adminplatz `True`. Sind beide Verbindungen fehlgeschlagen, prüfe zunächst die Proxmox-Konsole und den Verwaltungsport. Der positive Test zeigt, dass der Zielservice zum Zeitpunkt der Gegenprobe erreichbar ist. Danach die neue Gastverbindung anhand von Quelladresse, Zieladresse und Port im Live-Protokoll von OPNsense suchen.
+
+**4. Isoliere Fehler am Proxmox-Trunk.** Wenn ein DNS-Gast keine Verbindung erhält, kontrolliere an der Proxmox-Konsole die Bridge und das Gast-Tag. Im Beispiel ist der DNS-Gast eine VM mit ID `130`. Falls du eine andere ID oder einen Container verwendet hast, ersetze die ID und nutze `pct config` für den Container.
+
+```sh
+bridge vlan show
+qm config 130 | grep '^net[0-9]'
+```
+
+Beim öffentlichen Beispiel soll die Netzkarte des DNS-Gasts an `vmbr0` mit `tag=30` hängen. Gleiche mit dem tatsächlichen Uplink-Port und dessen erlaubten Tags am Switch ab. Im Gast bleibt die Schnittstelle dabei ungetaggt. Stimmen die Einträge, prüfe als Nächstes das Gateway und den Dienst am Gast. Die Referenz zum VLAN-Tag am virtuellen Adapter steht im [Proxmox-Netzwerkkapitel](https://pve.proxmox.com/pve-docs/chapter-sysadmin.html#sysadmin_network_configuration).
+
 ## 8. Einen Dienstausfall messen
 
 Dieser Versuch stoppt ausschließlich den temporären Webdienst. DNS-VM, Container, Firewall und Switch bleiben eingeschaltet. Ziel ist eine nachvollziehbare Zeitmessung aus Sicht des Adminplatzes.
