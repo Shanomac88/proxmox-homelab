@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="688" viewBox="0 0 1280 688" role="img" aria-labelledby="tit desc">
+<title id="tit">Heimnetz mit OPNsense und Proxmox VE</title>
+<desc id="desc">Port 1 verbindet die separate Firewall mit dem Switch. Port 2 ist für den Adminplatz, 3 für den Testclient, 4 bis 6 für drei Access Points, 7 für Proxmox und 8 für das NAS vorgesehen. Ein separates Wartungs-LAN führt direkt zur Firewall.</desc>
+<rect width="1280" height="688" rx="26" fill="#0b182c"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#f3f8ff">
+<text x="44" y="52" font-size="17" font-weight="700" fill="#65e4d1" letter-spacing="3">OPNSENSE    /    PROXMOX VE    /    LABORBEISPIEL</text>
+<text x="44" y="111" font-size="46" font-weight="700">Vom Glasfasermodem bis zum Gast-WLAN</text>
+<g stroke="#86a6c5" fill="none" stroke-width="3">
+<path d="M383 190H444M834 190H897M640 231V292M640 362V408M157 448V408H1121V448M398 408V448M881 408V448"/>
+</g>
+<rect x="44" y="150" width="339" height="81" rx="14" fill="#162e48"/>
+<text x="213" y="183" text-anchor="middle" font-weight="700" font-size="23">Glasfasermodem</text>
+<text x="213" y="212" text-anchor="middle" fill="#b5cde6" font-size="18">1 aktiver Anschluss</text>
+<rect x="444" y="150" width="390" height="81" rx="14" fill="#163949" stroke="#6de0d1" stroke-width="2"/>
+<text x="639" y="183" text-anchor="middle" font-weight="700" font-size="24">OPNsense</text>
+<text x="639" y="212" text-anchor="middle" fill="#c6e7ea" font-size="18">Firewall auf eigenem Mini-PC</text>
+<rect x="897" y="150" width="338" height="81" rx="14" fill="#162e48"/>
+<text x="1066" y="183" text-anchor="middle" font-weight="700" font-size="23">Wartungslaptop</text>
+<text x="1066" y="212" text-anchor="middle" fill="#b5cde6" font-size="18">Separates LAN direkt am Gerät</text>
+<text x="662" y="267" fill="#a9c5e0" font-weight="700" font-size="17">PORT 1  /  802.1Q</text>
+<rect x="330" y="292" width="620" height="70" rx="13" fill="#213e5c"/>
+<text x="370" y="336" font-size="23" font-weight="700">Managed Switch</text>
+<g transform="translate(584 308)"><rect width="32" height="36" rx="4" fill="#0b182c"/><text x="16" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="#86a6c5">1</text></g>
+<g transform="translate(626 308)"><rect width="32" height="36" rx="4" fill="#0b182c"/><text x="16" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="#6de0d1">2</text></g>
+<g transform="translate(668 308)"><rect width="32" height="36" rx="4" fill="#0b182c"/><text x="16" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="#7fbbff">3</text></g>
+<g transform="translate(710 308)"><rect width="32" height="36" rx="4" fill="#0b182c"/><text x="16" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="#d5a5ff">4</text></g>
+<g transform="translate(752 308)"><rect width="32" height="36" rx="4" fill="#0b182c"/><text x="16" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="#d5a5ff">5</text></g>
+<g transform="translate(794 308)"><rect width="32" height="36" rx="4" fill="#0b182c"/><text x="16" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="#d5a5ff">6</text></g>
+<g transform="translate(836 308)"><rect width="32" height="36" rx="4" fill="#0b182c"/><text x="16" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="#ffbf70">7</text></g>
+<g transform="translate(878 308)"><rect width="32" height="36" rx="4" fill="#0b182c"/><text x="16" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="#9bdcaf">8</text></g>
+<g transform="translate(44 448)">
+<rect width="227" height="158" rx="14" fill="#142840"/>
+<circle cx="113" cy="0" r="6" fill="#6de0d1"/>
+<text x="16" y="36" font-weight="700" font-size="17" fill="#6de0d1">PORT 2</text>
+<text x="16" y="73" font-size="22" font-weight="700">Adminplatz</text>
+<text x="16" y="104" font-size="19" fill="#c9dbeb">Verwaltung</text>
+<text x="16" y="136" font-size="18" font-family="Consolas,monospace" fill="#6de0d1">VLAN 10</text></g>
+<g transform="translate(285 448)">
+<rect width="227" height="158" rx="14" fill="#142840"/>
+<circle cx="113" cy="0" r="6" fill="#7fbbff"/>
+<text x="16" y="36" font-weight="700" font-size="17" fill="#7fbbff">PORT 3</text>
+<text x="16" y="73" font-size="22" font-weight="700">Test-PC</text>
+<text x="16" y="104" font-size="19" fill="#c9dbeb">Privates Netz</text>
+<text x="16" y="136" font-size="18" font-family="Consolas,monospace" fill="#7fbbff">VLAN 20</text></g>
+<g transform="translate(526 448)">
+<rect width="227" height="158" rx="14" fill="#142840"/>
+<circle cx="113" cy="0" r="6" fill="#d5a5ff"/>
+<text x="16" y="36" font-weight="700" font-size="17" fill="#d5a5ff">PORT 4–6</text>
+<text x="16" y="73" font-size="22" font-weight="700">3 Access Points</text>
+<text x="16" y="104" font-size="19" fill="#c9dbeb">Privat · IoT · Gast</text>
+<text x="16" y="136" font-size="18" font-family="Consolas,monospace" fill="#d5a5ff">10 / 20 / 50 / 60</text></g>
+<g transform="translate(767 448)">
+<rect width="227" height="158" rx="14" fill="#142840"/>
+<circle cx="113" cy="0" r="6" fill="#ffbf70"/>
+<text x="16" y="36" font-weight="700" font-size="17" fill="#ffbf70">PORT 7</text>
+<text x="16" y="73" font-size="22" font-weight="700">Proxmox VE</text>
+<text x="16" y="104" font-size="19" fill="#c9dbeb">DNS · Dienste</text>
+<text x="16" y="136" font-size="18" font-family="Consolas,monospace" fill="#ffbf70">10 / 30 / 40</text></g>
+<g transform="translate(1008 448)">
+<rect width="227" height="158" rx="14" fill="#142840"/>
+<circle cx="113" cy="0" r="6" fill="#9bdcaf"/>
+<text x="16" y="36" font-weight="700" font-size="17" fill="#9bdcaf">PORT 8</text>
+<text x="16" y="73" font-size="22" font-weight="700">NAS</text>
+<text x="16" y="104" font-size="19" fill="#c9dbeb">SMB-Sicherung</text>
+<text x="16" y="136" font-size="18" font-family="Consolas,monospace" fill="#9bdcaf">VLAN 70</text></g>
+<text x="44" y="653" font-size="18" fill="#b2c7df">VLAN 10 für Verwaltung    /    20 privat    /    30 DNS    /    40 Anwendungen    /    50 IoT    /    60 Gäste    /    70 Speicher</text>
+</g></svg>
