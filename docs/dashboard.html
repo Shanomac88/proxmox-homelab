@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup-Prüfung · Demonstration</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#142e44;font:16px/1.5 system-ui}
+main{width:min(900px,100%);margin:5vh auto;padding:20px}h1{font-size:clamp(26px,5vw,41px);letter-spacing:-.04em;margin:.2em 0}
+h2{font-size:19px;margin:1.6em 0 .4em}small{font-size:12px;letter-spacing:.13em;color:#14665c;font-weight:700}
+button{color:white;background:#193e60;padding:11px 15px;border:none;border-radius:8px;cursor:pointer;margin:4px 0;font:inherit}
+button:last-of-type{background:white;color:#193e60;border:1px solid #c0cfda}button:focus-visible{outline:3px solid #bb6600}button:disabled{opacity:.55}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:13px;margin:24px 0}
+article,ol{background:white;border:1px solid #dae3ec;border-radius:11px;padding:18px}article{border-top:5px solid #758499}
+article[data-state="Fehler"]{border-top-color:#bd5230}article[data-state="OK"]{border-top-color:#17836b}
+strong{display:block;font-size:1.25rem;margin:.5rem 0}article p{margin:0;font-size:14px}ol{padding-left:42px}
+li{padding:7px 0;border-bottom:1px solid #eef2f6}li:last-child{border:0}footer{font-size:14px;color:#526679}
+</style></head>
+<body><main><small>PROXMOX VE · ÜBUNG MIT TESTDATEN</small><h1>Welcher Gast ist gesichert?</h1>
+<p>Ein Auftrag für die Datenbank ist fehlgeschlagen. Prüfe, wann die Warnung verschwinden darf.</p>
+<div id="cards" role="status"></div>
+<button id="other">Nur Web sichern</button>
+<button id="unknown">Gruppe unbekannt</button>
+<button id="fix">Datenbank erneut sichern</button>
+<button id="reset">Neustart</button>
+<h2>Auftragsprotokoll</h2><ol id="log"></ol>
+<footer>Die Daten bleiben im Browser. Ein erfolgreicher Auftrag muss zusätzlich durch einen Wiederherstellungstest geprüft werden.</footer>
+</main><script>
+function auswerten(jobs,name){
+  const treffer=jobs.filter(j=>Array.isArray(j.gaeste)&&j.gaeste.includes(name))
+  return treffer.at(-1)?.status ?? 'Keine Daten'
+}
+const basis=[{gaeste:['Web'],status:'OK'},{gaeste:['Datenbank'],status:'Fehler'}]
+let jobs=[...basis]
+function zeige(){
+  const cards=document.getElementById('cards'),log=document.getElementById('log')
+  cards.replaceChildren()
+  log.replaceChildren()
+  for(const name of ['Web','Datenbank','Archiv']){
+    const status=auswerten(jobs,name)
+    const card=document.createElement('article')
+    card.dataset.state=status
+    card.append(name)
+    const title=document.createElement('strong')
+    title.textContent=status
+    const copy=document.createElement('p')
+    copy.textContent=({OK:'Letzter zugeordneter Lauf erfolgreich',Fehler:'Fehlerprotokoll prüfen','Keine Daten':'Zuordnung fehlt'})[status]
+    card.append(title,copy)
+    cards.append(card)
+  }
+  for(const j of jobs){
+    const row=document.createElement('li')
+    row.textContent=(j.gaeste?.join(', ')??'Unbekannte Gruppe')+' · '+j.status+(j.gaeste?'':' · keine Zuordnung')
+    log.append(row)
+  }
+}
+function lauf(gaeste){jobs.push({gaeste,status:'OK'});zeige()}
+document.getElementById('other').onclick=()=>lauf(['Web'])
+document.getElementById('unknown').onclick=()=>lauf(null)
+document.getElementById('fix').onclick=()=>lauf(['Datenbank'])
+document.getElementById('reset').onclick=()=>{jobs=[...basis];zeige()}
+zeige()
+</script></body></html>

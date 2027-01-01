@@ -1,6 +1,8 @@
 # OPNsense · Diagnosing intermittent connectivity
 
-I use a dedicated OPNsense firewall with more than ten VLANs and two internet connections, fibre and cable. Gateway groups distribute connections across both links. Sticky addresses help keep related connections on the same path.
+In an earlier Dual-WAN setup, I used a dedicated OPNsense firewall with fibre and cable connections. Gateway groups distributed new connections across both links. Sticky addresses helped related requests stay on the same path. The most recent network documentation shows a single uplink.
+
+[Build the single-uplink network](../Nachbau.md) · [Reproduce the failover test](dual-wan.md) · Both guides are in German.
 
 ## What I investigated
 
