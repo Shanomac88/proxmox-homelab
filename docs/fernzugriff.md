@@ -1,6 +1,6 @@
 # Fernzugriff auf einen einzelnen Testdienst
 
-[Netzplan](../Nachbau.md) · [Testdienst anlegen](proxmox.md)
+[**A · NetBird**](#a-netbird-mit-zwei-linux-ger%C3%A4ten) · [**B · IKEv2 auf OPNsense**](#b-mobiler-ikev2-zugang-%C3%BCber-opnsense) · [Netzplan](../Nachbau.md) · [Testdienst anlegen](proxmox.md)
 
 **Ziel** · Ein berechtigtes Gerät kann eine Testdatei lesen. Ein zweites Gerät bleibt ausgeschlossen. Die beiden Projekte sind eigenständige Übungen. NetBird verbindet ausgewählte Geräte direkt über ein privates Netz. Beim zweiten Aufbau beendet OPNsense einen IKEv2-Tunnel und regelt den Zugriff auf einen internen Dienst.
 
