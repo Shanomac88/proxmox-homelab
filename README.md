@@ -12,6 +12,17 @@
 
 **Ein Gast soll im WLAN surfen können. Die Firewall verwalten oder meine Sicherungen öffnen darf er nicht.** An diesem Beispiel zeige ich, wie ich Anschlüsse, VLANs, Dienste und Zugriffsregeln aufeinander abstimme. Der [Aufbauplan](Nachbau.md) führt vom ersten Kabel bis zum Gegencheck am Gastgerät.
 
+## Die erste Verbindung Schritt für Schritt prüfen
+
+Für den Anfang reichen der [Portplan](Heimnetz.svg) und ein konkreter Fall. Ein Gerät im Gast-WLAN soll öffentliche Webseiten öffnen können. Die Verwaltungsoberfläche von Proxmox soll für dasselbe Gerät gesperrt bleiben.
+
+1. Verfolge beide Wege im Bild. Das Gastgerät verbindet sich mit dem **Access Point**. Der **Switch** transportiert die Pakete im Gastnetz. **OPNsense** entscheidet, welche Ziele dieses Netz erreichen darf. Proxmox hängt am getrennten Verwaltungsnetz.
+2. Baue zuerst nur den Verwaltungsweg über einen Wartungsanschluss, OPNsense und den Switch auf. Schließe einen eigenen Testrechner an. Prüfe, dass der Testrechner die Verwaltungsoberfläche über die im Plan vorgesehene Adresse erreicht. Nutze dafür die Schritte im [Betriebsleitfaden](Betrieb.md).
+3. Ergänze danach das Gast-WLAN und prüfe auf einem zweiten eigenen Testgerät die bezogene Adresse. Frage zuerst einen normalen öffentlichen Namen ab und öffne eine Webseite. Prüfe dann den im Betriebsleitfaden beschriebenen Verbindungsversuch zur Verwaltung. Die Website soll erreichbar sein, der Verwaltungszugriff aus dem Gastnetz abgewiesen werden.
+4. Funktioniert der erste Zugriff nicht, prüfe die Schritte in der Reihenfolge **WLAN → Clientadresse → DNS → Firewall-Regel**. Wenn der Gast die Verwaltungsseite erreicht, prüfe die Zuordnung der WLAN-SSID und die von OPNsense tatsächlich ausgewertete Regel.
+
+Sobald der Unterschied reproduzierbar ist, folgen Proxmox, der erste Dienst und der isolierte Wiederherstellungstest. Die Adressen im [Aufbauplan](Nachbau.md) sind durchgängige Laborbeispiele.
+
 ## So betreibe ich das Netz
 
 OPNsense läuft auf einem eigenen Mini-PC. Wenn ich einen Proxmox-Host warte, kann die Firewall weiter routen. Dienste auf dem gerade abgeschalteten Host, etwa ein DNS-Resolver, können dabei trotzdem ausfallen. Deshalb prüfe ich Routing und Namensauflösung getrennt.
