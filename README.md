@@ -4,7 +4,7 @@
 
 **Glasfaser · VLANs · WLAN · Linux · ZFS · NAS**
 
-[**Praxis vom Kabel bis zum Restore**](Betrieb.md) · [**Aufbauanleitung**](Nachbau.md) · [**Portplan**](Heimnetz.svg) · [**Server und Backups**](docs/proxmox.md) · [**Fehlersuche**](#fehlersuche)
+[**Praxis vom Kabel bis zum Restore**](Betrieb.md) · [**Bestand und Nachbau**](Bestand-und-Nachbau.md) · [**Aufbauanleitung**](Nachbau.md) · [**Portplan**](Heimnetz.svg) · [**Server und Backups**](docs/proxmox.md) · [**Fehlersuche**](#fehlersuche)
 
 </div>
 
