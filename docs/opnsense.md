@@ -28,3 +28,7 @@ Synthetic example for documentation practice. The times below are illustrative.
 | 09:10:12 | New connection succeeds over the second link | An alternate path is available |
 
 The next step is to check the interface, cable and driver history. Timing alone cannot establish the root cause.
+
+## Zum vollständigen Netzaufbau
+
+Für einen eigenen Nachbau beginne mit dem [Betriebsleitfaden](../Betrieb.md). Die [Darstellung von Bestand und Testaufbau](../Bestand-und-Nachbau.md) zeigt Firewall, Switch, WLAN, Proxmox und NAS und erklärt, welche Verbindungen du beim ersten Test prüfst.
